@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Saringar Pakpak | Pesona Kecantikan Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --gold: #C5A059;
+            --dark: #1A1A1A;
+            --cream: #FDFBF7;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif { 
+            font-family: 'Playfair Display', serif; 
+        }
+
+        .hero-video-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(253, 251, 247, 0.8);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-card {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .service-card:hover .service-img {
+            transform: scale(1.1);
+        }
+
+        #serviceModal {
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content-animate {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-[100] nav-blur border-b border-orange-100">
+        <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-xl md:text-2xl font-bold tracking-widest text-slate-900 leading-none">SARINGAR</span>
+                <span class="text-[9px] md:text-[10px] tracking-[0.4em] text-gold font-bold uppercase">PAKPAK SALON</span>
+            </div>
+            
+            <div class="hidden lg:flex space-x-10 text-xs font-bold uppercase tracking-widest text-slate-600">
+                <a href="#home" class="hover:text-gold transition">Beranda</a>
+                <a href="#services" class="hover:text-gold transition">Layanan</a>
+                <a href="#about" class="hover:text-gold transition">Tentang</a>
+                <a href="#gallery" class="hover:text-gold transition">Galeri</a>
+            </div>
+
+            <a href="https://wa.me/62812345678900" class="bg-slate-900 text-white px-4 md:px-6 py-2.5 rounded-full text-[10px] md:text-xs font-bold tracking-widest hover:bg-gold transition shadow-lg">
+                RESERVASI
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80" alt="Salon Luxury" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-video-overlay"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-white">
+            <div class="max-w-3xl fade-in">
+                <span class="text-gold font-bold tracking-[0.3em] text-[10px] md:text-xs mb-6 block uppercase">The Ultimate Beauty Heritage</span>
+                <h1 class="text-4xl md:text-7xl lg:text-8xl mb-8 leading-tight">Pesona Kecantikan <br><i class="font-normal italic">dari Hati Pakpak.</i></h1>
+                <p class="text-base md:text-xl text-slate-200 mb-10 max-w-xl font-light leading-relaxed">
+                    Menghadirkan harmoni antara tradisi dan tren modern untuk menonjolkan kilau alami Anda. Manjakan diri dalam kemewahan perawatan kami.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="#services" class="bg-gold text-white px-10 py-4 rounded-full font-bold text-sm tracking-widest hover:bg-white hover:text-gold transition text-center">
+                        LIHAT LAYANAN
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (The Heritage) -->
+    <section id="about" class="py-20 lg:py-32 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div class="relative mb-8 lg:mb-0 max-w-sm md:max-w-md mx-auto lg:max-w-none">
+                    <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10 border-[6px] md:border-[12px] border-white">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Salon Treatment" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 w-32 h-32 md:w-64 md:h-64 bg-orange-50 rounded-full -z-0"></div>
+                </div>
+                <div class="text-center lg:text-left">
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">Filosofi Saringar: <br><span class="text-gold italic font-normal">Kecantikan yang Memancar.</span></h2>
+                    <p class="text-slate-600 leading-relaxed mb-8 text-sm md:text-lg">
+                        Diambil dari bahasa lokal yang berarti "Memancar" atau "Cemerlang", Salon Saringar Pakpak berdedikasi untuk memberikan sentuhan estetika yang tidak hanya mempercantik fisik, tapi juga meningkatkan rasa percaya diri melalui nilai-nilai budaya Pakpak.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-10 max-w-sm mx-auto lg:mx-0">
+                        <div class="bg-slate-50 p-4 rounded-2xl">
+                            <h4 class="font-serif text-2xl font-bold text-gold mb-1">10+ Thn</h4>
+                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Pengalaman</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl">
+                            <h4 class="font-serif text-2xl font-bold text-gold mb-1">Eksklusif</h4>
+                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Stylist Ahli</p>
+                        </div>
+                    </div>
+                    <button class="text-slate-900 font-bold border-b-2 border-gold pb-2 tracking-widest text-[10px] md:text-xs hover:text-gold transition uppercase">
+                        Kisah Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-24 bg-[#F8F6F2]">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+                <span class="text-gold font-bold tracking-[0.3em] text-[10px] mb-4 block uppercase">Our Exclusive Menu</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Layanan Istimewa</h2>
+                <p class="text-slate-500 text-sm md:text-base px-4">Manjakan diri Anda dengan rangkaian perawatan premium kami. Klik pada layanan untuk detail lebih lanjut.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                <!-- Card 1 -->
+                <div class="service-card group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl" onclick="openServiceModal('Hair Styling & Treatment')">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80" alt="Hair" class="service-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-5 right-5 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-[9px] font-bold tracking-widest">HAIR</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 group-hover:text-gold transition tracking-tight">Hair Styling & Treatment</h3>
+                        <p class="text-slate-500 text-xs md:text-sm mb-6 leading-relaxed">Smoothing, Coloring, hingga Creambath tradisional dengan rempah pilihan.</p>
+                        <div class="flex justify-between items-center border-t border-slate-50 pt-5">
+                            <span class="font-serif text-lg text-slate-900 italic">Mulai Rp 100k</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors">
+                                <i class="fas fa-plus text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl" onclick="openServiceModal('Luxury Facial & SPA')">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80" alt="Facial" class="service-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-5 right-5 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-[9px] font-bold tracking-widest">FACE</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 group-hover:text-gold transition tracking-tight">Luxury Facial & SPA</h3>
+                        <p class="text-slate-500 text-xs md:text-sm mb-6 leading-relaxed">Perawatan wajah mendalam untuk kulit sehat, bersih, dan tampak lebih muda.</p>
+                        <div class="flex justify-between items-center border-t border-slate-50 pt-5">
+                            <span class="font-serif text-lg text-slate-900 italic">Mulai Rp 150k</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors">
+                                <i class="fas fa-plus text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl" onclick="openServiceModal('Bridal & Event Makeup')">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80" alt="Makeup" class="service-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-5 right-5 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-[9px] font-bold tracking-widest">MUA</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl md:text-2xl font-bold mb-3 group-hover:text-gold transition tracking-tight">Bridal & Event Makeup</h3>
+                        <p class="text-slate-500 text-xs md:text-sm mb-6 leading-relaxed">Tampil mempesona di hari spesial Anda dengan sentuhan MUA profesional.</p>
+                        <div class="flex justify-between items-center border-t border-slate-50 pt-5">
+                            <span class="font-serif text-lg text-slate-900 italic">Pesan Kuota</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors">
+                                <i class="fas fa-plus text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Layout -->
+    <div id="serviceModal" class="fixed inset-0 z-[200] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/90 backdrop-blur-sm" onclick="closeServiceModal()"></div>
+        <div id="modalContent" class="modal-content-animate relative bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden scale-95 opacity-0">
+            <button onclick="closeServiceModal()" class="absolute top-6 right-6 z-10 w-10 h-10 bg-white/20 hover:bg-white/40 text-white rounded-full flex items-center justify-center backdrop-blur transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex flex-col">
+                <div class="h-56 md:h-72 w-full">
+                    <img id="modalImage" src="" alt="Service" class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 md:p-10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span id="modalBadge" class="text-gold font-bold text-[10px] tracking-widest uppercase mb-1 block"></span>
+                            <h2 id="modalTitle" class="text-2xl md:text-3xl font-bold text-slate-900"></h2>
+                        </div>
+                        <span id="modalPrice" class="text-lg md:text-xl font-serif italic text-slate-900"></span>
+                    </div>
+                    <p id="modalDescription" class="text-slate-500 text-sm md:text-base leading-relaxed mb-8"></p>
+                    <div class="bg-slate-50 rounded-3xl p-6 mb-8">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Termasuk Dalam Layanan:</h4>
+                        <ul id="modalDetails" class="space-y-3 text-sm text-slate-600"></ul>
+                    </div>
+                    <a id="modalWaBtn" href="#" target="_blank" class="w-full bg-slate-900 text-white py-4 rounded-full font-bold text-sm tracking-widest text-center block hover:bg-gold transition shadow-xl">
+                        KONSULTASI VIA WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-24 pb-12 bg-white border-t border-orange-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20 text-center md:text-left">
+                <div class="lg:col-span-1 flex flex-col items-center md:items-start">
+                    <div class="flex flex-col mb-8">
+                        <span class="text-2xl md:text-3xl font-bold tracking-tighter text-slate-900 leading-none">SARINGAR.</span>
+                        <span class="text-[9px] md:text-[10px] tracking-[0.4em] text-gold font-bold uppercase">PAKPAK SALON</span>
+                    </div>
+                    <p class="text-slate-500 text-xs md:text-sm leading-relaxed mb-8 max-w-xs">
+                        Layanan kecantikan eksklusif yang memadukan keahlian modern dengan kehangatan tradisi Pakpak.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 border border-slate-100 rounded-full flex items-center justify-center text-slate-400 hover:text-gold transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 border border-slate-100 rounded-full flex items-center justify-center text-slate-400 hover:text-gold transition-all"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-900 mb-8">Links</h5>
+                    <ul class="space-y-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        <li><a href="#home" class="hover:text-gold">Beranda</a></li>
+                        <li><a href="#services" class="hover:text-gold">Layanan</a></li>
+                        <li><a href="#about" class="hover:text-gold">Tentang</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-900 mb-8">Hubungi</h5>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Sidikalang, Kab. Dairi,<br>Sumatera Utara, Indonesia</p>
+                    <p class="text-xs font-bold text-gold">+62 812 3456 7890</p>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-900 mb-8">Jadwal</h5>
+                    <ul class="space-y-3 text-[10px] font-bold text-slate-400 uppercase">
+                        <li class="flex justify-between"><span>Sen - Sab</span> <span class="text-slate-900">09:00 - 18:00</span></li>
+                        <li class="flex justify-between"><span>Minggu</span> <span class="text-slate-900">10:00 - 16:00</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-orange-50 pt-10 text-center">
+                <p class="text-[9px] font-bold tracking-[0.3em] text-slate-400 uppercase">&copy; 2026 Salon Saringar Pakpak. Crafted with Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Floating WhatsApp -->
+    <a href="https://wa.me/62812345678900" class="fixed bottom-6 right-6 z-[120] bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition md:hidden">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        const servicesData = {
+            "Hair Styling & Treatment": {
+                badge: "HAIR TREATMENT",
+                image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=80",
+                price: "Mulai Rp 100k",
+                description: "Dapatkan tampilan rambut impian dengan perawatan dari stylist profesional kami. Kami menggunakan produk pilihan untuk hasil yang berkilau dan sehat.",
+                details: ["Smoothing & Keratin", "Hair Coloring Premium", "Creambath Tradisional", "Hair Cut & Blow Dry"]
+            },
+            "Luxury Facial & SPA": {
+                badge: "SKINCARE",
+                image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80",
+                price: "Mulai Rp 150k",
+                description: "Kembalikan kesegaran wajah Anda dengan rangkaian facial luxury kami. Dirancang untuk membersihkan pori secara mendalam dan relaksasi total.",
+                details: ["Facial Deep Cleansing", "Aromatherapy Massage", "Gold/Masker Organik", "Totok Wajah Relaksasi"]
+            },
+            "Bridal & Event Makeup": {
+                badge: "MAKEUP ARTIST",
+                image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80",
+                price: "Pesan Kuota",
+                description: "Tampil mempesona di momen paling bersejarah dalam hidup Anda. MUA kami berpengalaman dalam menciptakan look natural maupun glamor.",
+                details: ["Makeup Pengantin Pakpak", "Makeup Wisuda/Party", "Pemasangan Hijab/Sanggul", "Produk High-End Only"]
+            }
+        };
+
+        function openServiceModal(title) {
+            const data = servicesData[title];
+            if (!data) return;
+
+            const modal = document.getElementById('serviceModal');
+            const content = document.getElementById('modalContent');
+            
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalImage').src = data.image;
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalPrice').textContent = data.price;
+            document.getElementById('modalDescription').textContent = data.description;
+            
+            const detailsList = document.getElementById('modalDetails');
+            detailsList.innerHTML = data.details.map(item => `<li><i class="fas fa-check text-gold mr-3"></i>${item}</li>`).join('');
+            
+            const waBtn = document.getElementById('modalWaBtn');
+            waBtn.href = `https://wa.me/62812345678900?text=Halo%20Saringar%20Pakpak,%20saya%20tertarik%20dengan%20layanan%20${encodeURIComponent(title)}`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeServiceModal() {
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                document.getElementById('serviceModal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeServiceModal();
+        });
+    </script>
+
+</body>
+</html>
